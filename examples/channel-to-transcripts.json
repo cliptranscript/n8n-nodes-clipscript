@@ -1,0 +1,76 @@
+{
+	"name": "Clipscript: transcribe a channel's latest videos",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "manual",
+			"name": "Manual Trigger",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "channel",
+				"operation": "list_channel_videos",
+				"list_channel_videos__url": "https://www.youtube.com/@NASA"
+			},
+			"id": "videos",
+			"name": "Latest videos",
+			"type": "n8n-nodes-clipscript.clipscript",
+			"typeVersion": 1,
+			"position": [240, 0],
+			"credentials": {
+				"clipscriptOAuth2Api": {
+					"id": "",
+					"name": "Clipscript account"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"resource": "transcript",
+				"operation": "bulk_transcripts",
+				"bulk_transcripts__urls": "={{ JSON.stringify($json.videos.slice(0, 5).map(v => v.url)) }}",
+				"options_bulk_transcripts": {
+					"timestamps": true
+				}
+			},
+			"id": "transcribe",
+			"name": "Transcribe 5 videos",
+			"type": "n8n-nodes-clipscript.clipscript",
+			"typeVersion": 1,
+			"position": [480, 0],
+			"credentials": {
+				"clipscriptOAuth2Api": {
+					"id": "",
+					"name": "Clipscript account"
+				}
+			}
+		}
+	],
+	"connections": {
+		"Manual Trigger": {
+			"main": [
+				[
+					{
+						"node": "Latest videos",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Latest videos": {
+			"main": [
+				[
+					{
+						"node": "Transcribe 5 videos",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

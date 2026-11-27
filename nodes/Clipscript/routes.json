@@ -1,0 +1,30 @@
+{
+	"get_usage": {
+		"method": "GET",
+		"path": "/v1/account"
+	},
+	"get_transcript": {
+		"method": "POST",
+		"path": "/v1/transcripts"
+	},
+	"bulk_transcripts": {
+		"method": "POST",
+		"path": "/v1/transcripts/bulk"
+	},
+	"list_history": {
+		"method": "GET",
+		"path": "/v1/transcripts"
+	},
+	"get_saved_transcript": {
+		"method": "GET",
+		"path": "/v1/transcripts/:key"
+	},
+	"export_transcript": {
+		"method": "GET",
+		"path": "/v1/transcripts/:key/export"
+	},
+	"list_channel_videos": {
+		"method": "GET",
+		"path": "/v1/channel-videos"
+	}
+}

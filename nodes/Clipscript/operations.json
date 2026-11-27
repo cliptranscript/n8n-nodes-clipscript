@@ -1,0 +1,180 @@
+[
+	{
+		"name": "bulk_transcripts",
+		"title": "Get transcripts for several links",
+		"description": "Gets transcripts for up to 10 video links in one call (Creator plan and up). Each new video uses 1 transcript from the allowance; videos already in history, failures and videos without speech use nothing. Returns a result per link.",
+		"inputSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["urls"],
+			"properties": {
+				"urls": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"minItems": 1,
+					"maxItems": 10,
+					"description": "Video links"
+				},
+				"timestamps": {
+					"type": "boolean",
+					"description": "Prefix lines with [mm:ss]. Default false."
+				}
+			}
+		},
+		"annotations": {
+			"title": "Get transcripts for several links",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "export_transcript",
+		"title": "Export a transcript file",
+		"description": "Returns a saved transcript as a file's contents: txt for every plan; srt, vtt and json on Creator and up (subtitle files for YouTube Studio, Premiere, CapCut or web players). Costs nothing.",
+		"inputSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["key", "format"],
+			"properties": {
+				"key": {
+					"type": "string",
+					"description": "Transcript key from list_history or get_transcript"
+				},
+				"format": {
+					"type": "string",
+					"description": "File format",
+					"enum": ["txt", "srt", "vtt", "json"]
+				}
+			}
+		},
+		"annotations": {
+			"title": "Export a transcript file",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "get_saved_transcript",
+		"title": "Read a saved transcript",
+		"description": "Returns the full text of a transcript in the user's history, by the key from list_history or get_transcript. Costs nothing.",
+		"inputSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["key"],
+			"properties": {
+				"key": {
+					"type": "string",
+					"description": "Transcript key, e.g. youtube:dQw4w9WgXcQ"
+				},
+				"timestamps": {
+					"type": "boolean",
+					"description": "Prefix lines with [mm:ss]. Default false."
+				}
+			}
+		},
+		"annotations": {
+			"title": "Read a saved transcript",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "get_transcript",
+		"title": "Get a video transcript",
+		"description": "Gets the transcript of one YouTube, TikTok, Instagram Reel, Facebook or X video link (X is beta), with timestamps if asked. Uses 1 transcript from the user's plan allowance, except when the video is already in their history or has no speech. Short links (youtu.be, vm.tiktok.com, fb.watch) work.",
+		"inputSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["url"],
+			"properties": {
+				"url": {
+					"type": "string",
+					"description": "Video link"
+				},
+				"timestamps": {
+					"type": "boolean",
+					"description": "Prefix each line with its [mm:ss] start time. Default false."
+				}
+			}
+		},
+		"annotations": {
+			"title": "Get a video transcript",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "get_usage",
+		"title": "Get plan and usage",
+		"description": "Returns the user's plan, how many transcripts they have used and the limit (free accounts: 5 in total, a one-time allowance; paid plans: per calendar month), and which features the plan includes.",
+		"inputSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {}
+		},
+		"annotations": {
+			"title": "Get plan and usage",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "list_channel_videos",
+		"title": "List a channel's latest videos",
+		"description": "Lists the latest videos of a YouTube channel (youtube.com/@name), TikTok profile (tiktok.com/@name) or Instagram profile (Creator plan and up). Does not use transcripts from the allowance; pass the links you want to bulk_transcripts.",
+		"inputSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["url"],
+			"properties": {
+				"url": {
+					"type": "string",
+					"description": "Channel or profile link"
+				}
+			}
+		},
+		"annotations": {
+			"title": "List a channel's latest videos",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "list_history",
+		"title": "List saved transcripts",
+		"description": "Lists the user's saved transcripts, newest first: key, platform, title, author, language and when it was saved. Free accounts see their latest 5. Costs nothing.",
+		"inputSchema": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"limit": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 100,
+					"description": "How many, default 20"
+				}
+			}
+		},
+		"annotations": {
+			"title": "List saved transcripts",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	}
+]
